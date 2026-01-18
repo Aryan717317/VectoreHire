@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>VectorHire - AI-Powered Interview Intelligence</title>
+    <meta name="description"
+        content="Elevate your interview performance with AI-powered practice sessions, real-time behavioral insights, and hyper-personalized feedback." />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#b942f5",
+                        "primary-light": "#d183f7",
+                        "secondary": "#06b6d4",
+                        "accent": "#8b5cf6",
+                        "background-light": "#fcfcfd",
+                        "background-dark": "#020617",
+                        "surface": "#0f172a",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "3xl": "2.5rem",
+                        "full": "9999px"
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+                        'gradient': 'gradient 8s ease infinite',
+                        'slide-up': 'slide-up 0.5s ease-out',
+                        'fade-in': 'fade-in 0.3s ease-out',
+                        'scale-in': 'scale-in 0.3s ease-out',
+                        'shimmer': 'shimmer 2s infinite',
+                    },
+                    keyframes: {
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        'pulse-glow': {
+                            '0%, 100%': { opacity: '0.5', transform: 'scale(1)' },
+                            '50%': { opacity: '1', transform: 'scale(1.05)' },
+                        },
+                        'gradient': {
+                            '0%, 100%': { 'background-position': '0% 50%' },
+                            '50%': { 'background-position': '100% 50%' },
+                        },
+                        'slide-up': {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        'fade-in': {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        'scale-in': {
+                            '0%': { transform: 'scale(0.95)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        },
+                        'shimmer': {
+                            '0%': { 'background-position': '-200% 0' },
+                            '100%': { 'background-position': '200% 0' },
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            @apply backdrop-blur-xl;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 
+                0 4px 30px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+        .glass-card-hover {
+            @apply glass-card transition-all duration-500;
+        }
+        .glass-card-hover:hover {
+            border-color: rgba(185, 66, 245, 0.3);
+            box-shadow: 
+                0 8px 40px rgba(185, 66, 245, 0.15),
+                0 0 60px rgba(185, 66, 245, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transform: translateY(-8px) scale(1.02);
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #b942f5 50%, #06b6d4 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient 8s ease infinite;
+        }
+        .ambient-glow {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(185, 66, 245, 0.2) 0%, rgba(6, 182, 212, 0.1) 40%, rgba(0, 0, 0, 0) 70%);
+            z-index: 0;
+            pointer-events: none;
+            filter: blur(60px);
+        }
+        .grid-pattern {
+            background-image: 
+                linear-gradient(rgba(185, 66, 245, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(185, 66, 245, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        .nav-link {
+            @apply text-sm font-medium text-slate-400 hover:text-white transition-all duration-300 relative;
+        }
+        .nav-link::after {
+            content: '';
+            @apply absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300;
+        }
+        .nav-link:hover::after {
+            @apply w-full;
+        }
+        .btn-primary {
+            @apply relative overflow-hidden bg-gradient-to-r from-primary via-accent to-secondary;
+            background-size: 200% auto;
+            transition: all 0.4s ease;
+        }
+        .btn-primary:hover {
+            background-position: right center;
+            box-shadow: 0 0 40px rgba(185, 66, 245, 0.5);
+        }
+        .btn-primary::before {
+            content: '';
+            @apply absolute inset-0 bg-white/20 opacity-0 transition-opacity duration-300;
+        }
+        .btn-primary:hover::before {
+            @apply opacity-100;
+        }
+        .input-field {
+            @apply w-full px-5 py-4 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500;
+            @apply focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20;
+            @apply transition-all duration-300;
+        }
+        .input-field:focus {
+            box-shadow: 0 0 20px rgba(185, 66, 245, 0.15);
+        }
+        .modal-backdrop {
+            @apply fixed inset-0 bg-black/60 backdrop-blur-sm z-50;
+            @apply flex items-center justify-center p-4;
+        }
+        .modal-backdrop.hidden {
+            display: none !important;
+        }
+        .modal-content {
+            @apply glass-card rounded-3xl p-8 max-w-md w-full;
+            @apply animate-scale-in;
+        }
+        .feature-icon {
+            @apply size-16 rounded-2xl flex items-center justify-center;
+            background: linear-gradient(135deg, rgba(185, 66, 245, 0.2) 0%, rgba(6, 182, 212, 0.1) 100%);
+            box-shadow: 0 0 30px rgba(185, 66, 245, 0.1);
+        }
+        .feature-icon-hover {
+            @apply transition-all duration-500;
+        }
+        .feature-icon-hover:hover {
+            background: linear-gradient(135deg, #b942f5 0%, #8b5cf6 100%);
+            box-shadow: 0 0 40px rgba(185, 66, 245, 0.4);
+            transform: scale(1.1) rotate(5deg);
+        }
+        .stat-card {
+            @apply text-center p-6 glass-card rounded-2xl;
+            @apply hover:border-primary/30 transition-all duration-300;
+        }
+        .floating-orb {
+            @apply absolute rounded-full pointer-events-none;
+            filter: blur(80px);
+            animation: float 8s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 selection:bg-primary/30 overflow-x-hidden">
+    <!-- Particle Canvas Background -->
+    <canvas id="particleCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- Floating Orbs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="grid-pattern absolute inset-0 opacity-30"></div>
+        <div class="floating-orb w-[600px] h-[600px] bg-primary/20 -top-40 -left-40"></div>
+        <div class="floating-orb w-[500px] h-[500px] bg-secondary/15 top-1/3 -right-60" style="animation-delay: -3s;">
+        </div>
+        <div class="floating-orb w-[400px] h-[400px] bg-accent/20 bottom-20 left-1/4" style="animation-delay: -5s;">
+        </div>
+    </div>
+
+    <div class="relative z-10 flex flex-col min-h-screen">
+        <!-- Navigation -->
+        <header class="sticky top-0 z-50 px-4 md:px-6 py-4 md:py-6 flex justify-center">
+            <nav
+                class="max-w-7xl w-full glass-card rounded-2xl px-4 md:px-8 py-4 flex items-center justify-between shadow-2xl shadow-primary/5">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="bg-gradient-to-br from-primary to-accent p-2.5 rounded-xl flex items-center justify-center shadow-lg shadow-primary/30">
+                        <span class="material-symbols-outlined text-white text-2xl">account_tree</span>
+                    </div>
+                    <span class="text-xl md:text-2xl font-bold tracking-tight text-white">VectorHire</span>
+                </div>
+                <div class="hidden md:flex items-center gap-10">
+                    <a class="nav-link" href="#">Product</a>
+                    <a class="nav-link" href="#">Pricing</a>
+                    <a class="nav-link" href="#">Resources</a>
+                </div>
+                <div id="authButtons" class="flex items-center gap-4 md:gap-6">
+                    <button onclick="showLoginModal()" class="nav-link px-2 hidden sm:block">Sign In</button>
+                    <button onclick="showRegisterModal()"
+                        class="btn-primary text-white px-4 md:px-6 py-2.5 rounded-xl text-sm font-bold shadow-lg transition-all active:scale-95">
+                        Get Started
+                    </button>
+                </div>
+                <div id="userMenu" class="hidden items-center gap-4">
+                    <div class="flex items-center gap-3 glass-card px-4 py-2 rounded-xl">
+                        <div
+                            class="size-8 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                            <span id="userInitial" class="text-white text-sm font-bold">U</span>
+                        </div>
+                        <span id="userName" class="text-white text-sm font-medium hidden sm:block">User</span>
+                    </div>
+                    <button onclick="handleLogout()"
+                        class="text-slate-400 hover:text-red-400 transition-colors p-2 rounded-lg hover:bg-red-400/10">
+                        <span class="material-symbols-outlined text-xl">logout</span>
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <main class="flex-grow">
+            <!-- Hero Section -->
+            <section class="px-4 md:px-6 pt-12 md:pt-24 pb-16 flex flex-col items-center text-center max-w-5xl mx-auto">
+                <div
+                    class="mb-8 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-bold uppercase tracking-[0.2em] animate-pulse-glow">
+                    Next-Gen Interview Intelligence
+                </div>
+                <h1
+                    class="text-4xl sm:text-6xl md:text-8xl font-bold leading-[1.05] tracking-tight hero-gradient mb-8 animate-slide-up">
+                    An intelligent interview co-pilot, not an answer machine
+                </h1>
+                <p class="text-base sm:text-lg md:text-2xl text-slate-400 max-w-3xl mb-12 font-light leading-relaxed animate-slide-up"
+                    style="animation-delay: 0.1s;">
+                    Elevate your performance with AI-powered practice sessions, real-time behavioral insights, and
+                    hyper-personalized feedback cycles.
+                </p>
+
+                <!-- Stats Row -->
+                <div class="grid grid-cols-3 gap-4 md:gap-8 w-full max-w-2xl mb-12 animate-slide-up"
+                    style="animation-delay: 0.2s;">
+                    <div class="stat-card">
+                        <div
+                            class="text-2xl md:text-4xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                            15K+</div>
+                        <div class="text-xs md:text-sm text-slate-500 mt-1">Active Users</div>
+                    </div>
+                    <div class="stat-card">
+                        <div
+                            class="text-2xl md:text-4xl font-bold bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent">
+                            94%</div>
+                        <div class="text-xs md:text-sm text-slate-500 mt-1">Success Rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div
+                            class="text-2xl md:text-4xl font-bold bg-gradient-to-r from-accent to-secondary bg-clip-text text-transparent">
+                            500+</div>
+                        <div class="text-xs md:text-sm text-slate-500 mt-1">Companies</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-center gap-4 animate-slide-up"
+                    style="animation-delay: 0.3s;">
+                    <button onclick="showRegisterModal()"
+                        class="group relative flex min-w-[280px] items-center justify-center overflow-hidden rounded-2xl h-16 btn-primary text-white text-lg md:text-xl font-bold transition-all active:scale-95">
+                        <span class="relative z-10 flex items-center gap-3">
+                            Start the AI Interview
+                            <span
+                                class="material-symbols-outlined text-2xl group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                        </span>
+                    </button>
+                    <button
+                        class="flex min-w-[200px] items-center justify-center gap-3 rounded-2xl h-16 glass-card text-white text-lg font-medium hover:border-primary/30 transition-all active:scale-95">
+                        <span class="material-symbols-outlined text-2xl text-primary">play_circle</span>
+                        Watch Demo
+                    </button>
+                </div>
+
+                <div class="mt-16 md:mt-24 w-full glass-card rounded-[2rem] md:rounded-[2.5rem] p-3 md:p-6 aspect-video relative overflow-hidden group shadow-2xl animate-slide-up"
+                    style="animation-delay: 0.4s;">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-background-dark via-transparent to-transparent z-10">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-secondary/5"></div>
+                    <img alt="VectorHire AI Dashboard Preview showing real-time interview analysis"
+                        class="w-full h-full object-cover rounded-2xl md:rounded-3xl opacity-60 group-hover:scale-105 transition-transform duration-1000"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAoWA5mjLd0sPnDCnR_qEH2Lk8mIAMLoCpxJPMyoxpFBFrD0XYBeTbN-5u-EA0GFr-zR2WH9_MnsdThMoJyRAqmnvbupsa7NKHHoH5ONqpBNJpMZqh2VKPHYgPzA2sZ6uFON_gbsy9GPZV4VCbts0wMXnxtvrJnwoR3Upbg9-CpFxF3GuQ6aB2_mGW4yOkvms8kjKfnbhQDozKIn-lNeW1tV7rXug_jQ9t3Jtwoumx_7mC-vFHmOjl8jGK5vMrJUQXKMSmbr0Sy_g" />
+                    <div
+                        class="absolute bottom-8 md:bottom-16 left-6 md:left-16 right-6 md:right-16 z-20 flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+                        <div class="text-left">
+                            <p class="text-xs md:text-sm uppercase tracking-widest text-primary font-bold mb-2 md:mb-3">
+                                Live Analysis</p>
+                            <h3 class="text-xl md:text-3xl font-bold text-white">Confidence Tracking Engine</h3>
+                        </div>
+                        <div class="flex gap-2 md:gap-3">
+                            <div
+                                class="size-3 md:size-4 rounded-full bg-emerald-500 animate-pulse shadow-lg shadow-emerald-500/50">
+                            </div>
+                            <div class="size-3 md:size-4 rounded-full bg-emerald-500/30"></div>
+                            <div class="size-3 md:size-4 rounded-full bg-emerald-500/30"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="px-4 md:px-6 py-16 md:py-24 max-w-7xl mx-auto">
+                <div class="flex flex-col gap-4 mb-12 md:mb-20 text-center md:text-left">
+                    <div class="text-sm uppercase tracking-widest text-primary font-bold">Features</div>
+                    <h2 class="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight">Precision Interviewing</h2>
+                    <p class="text-slate-400 text-lg md:text-xl max-w-2xl">Master your career transition with
+                        specialized tools designed for high-stakes roles.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                    <div class="glass-card-hover p-8 md:p-10 rounded-[2rem] flex flex-col gap-6 md:gap-8 group">
+                        <div class="feature-icon feature-icon-hover text-primary group-hover:text-white">
+                            <span class="material-symbols-outlined text-3xl md:text-4xl">school</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl md:text-2xl font-bold mb-3 md:mb-4">STAR Framework Coaching</h3>
+                            <p class="text-slate-400 text-base md:text-lg leading-relaxed">Systematic response training
+                                focused on Situation, Task, Action, and Result excellence. Never miss a detail again.
+                            </p>
+                        </div>
+                        <div
+                            class="mt-auto pt-4 md:pt-6 flex items-center gap-2 text-primary font-bold text-base cursor-pointer hover:gap-3 transition-all">
+                            Learn more <span class="material-symbols-outlined text-lg">chevron_right</span>
+                        </div>
+                    </div>
+                    <div
+                        class="glass-card-hover p-8 md:p-10 rounded-[2rem] flex flex-col gap-6 md:gap-8 group md:translate-y-8">
+                        <div class="feature-icon feature-icon-hover text-secondary group-hover:text-white">
+                            <span class="material-symbols-outlined text-3xl md:text-4xl">query_stats</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl md:text-2xl font-bold mb-3 md:mb-4">Real-time Sentiment Analysis</h3>
+                            <p class="text-slate-400 text-base md:text-lg leading-relaxed">Our AI monitors tone, pace,
+                                and facial cues in real-time to provide immediate feedback on your executive presence.
+                            </p>
+                        </div>
+                        <div
+                            class="mt-auto pt-4 md:pt-6 flex items-center gap-2 text-secondary font-bold text-base cursor-pointer hover:gap-3 transition-all">
+                            Explore analytics <span class="material-symbols-outlined text-lg">chevron_right</span>
+                        </div>
+                    </div>
+                    <div class="glass-card-hover p-8 md:p-10 rounded-[2rem] flex flex-col gap-6 md:gap-8 group">
+                        <div class="feature-icon feature-icon-hover text-accent group-hover:text-white">
+                            <span class="material-symbols-outlined text-3xl md:text-4xl">psychology</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl md:text-2xl font-bold mb-3 md:mb-4">AI Persona Customization</h3>
+                            <p class="text-slate-400 text-base md:text-lg leading-relaxed">From tough CFOs to empathetic
+                                HR managers, simulate industry-specific interviewers for tailored preparation.</p>
+                        </div>
+                        <div
+                            class="mt-auto pt-4 md:pt-6 flex items-center gap-2 text-accent font-bold text-base cursor-pointer hover:gap-3 transition-all">
+                            View personas <span class="material-symbols-outlined text-lg">chevron_right</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How It Works Section -->
+            <section class="px-4 md:px-6 py-16 md:py-24 max-w-7xl mx-auto">
+                <div class="text-center mb-12 md:mb-20">
+                    <div class="text-sm uppercase tracking-widest text-secondary font-bold mb-4">How It Works</div>
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">Three Steps to Interview
+                        Success</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                    <!-- Connection Lines (hidden on mobile) -->
+                    <div
+                        class="hidden md:block absolute top-16 left-1/4 w-1/2 h-0.5 bg-gradient-to-r from-primary via-secondary to-accent opacity-30">
+                    </div>
+
+                    <div class="flex flex-col items-center text-center group">
+                        <div class="relative mb-6">
+                            <div
+                                class="size-20 rounded-full bg-gradient-to-br from-primary to-primary-light flex items-center justify-center text-white text-2xl font-bold shadow-xl shadow-primary/30 group-hover:scale-110 transition-transform duration-300">
+                                1
+                            </div>
+                            <div
+                                class="absolute -inset-2 rounded-full bg-primary/20 animate-ping opacity-0 group-hover:opacity-100 transition-opacity">
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Upload Your Resume</h3>
+                        <p class="text-slate-400 leading-relaxed">Our AI analyzes your background to create personalized
+                            interview scenarios.</p>
+                    </div>
+                    <div class="flex flex-col items-center text-center group">
+                        <div class="relative mb-6">
+                            <div
+                                class="size-20 rounded-full bg-gradient-to-br from-secondary to-cyan-400 flex items-center justify-center text-white text-2xl font-bold shadow-xl shadow-secondary/30 group-hover:scale-110 transition-transform duration-300">
+                                2
+                            </div>
+                            <div
+                                class="absolute -inset-2 rounded-full bg-secondary/20 animate-ping opacity-0 group-hover:opacity-100 transition-opacity">
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Practice with AI</h3>
+                        <p class="text-slate-400 leading-relaxed">Engage in realistic mock interviews with real-time
+                            feedback and coaching.</p>
+                    </div>
+                    <div class="flex flex-col items-center text-center group">
+                        <div class="relative mb-6">
+                            <div
+                                class="size-20 rounded-full bg-gradient-to-br from-accent to-violet-400 flex items-center justify-center text-white text-2xl font-bold shadow-xl shadow-accent/30 group-hover:scale-110 transition-transform duration-300">
+                                3
+                            </div>
+                            <div
+                                class="absolute -inset-2 rounded-full bg-accent/20 animate-ping opacity-0 group-hover:opacity-100 transition-opacity">
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Ace Your Interview</h3>
+                        <p class="text-slate-400 leading-relaxed">Walk into your interview with confidence and
+                            data-backed preparation.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="px-4 md:px-6 py-16 md:py-32">
+                <div
+                    class="max-w-6xl mx-auto glass-card rounded-[2.5rem] md:rounded-[4rem] p-10 md:p-16 lg:p-24 text-center relative overflow-hidden">
+                    <div
+                        class="absolute top-0 right-0 size-64 md:size-96 bg-primary/20 blur-[120px] -mr-32 md:-mr-48 -mt-32 md:-mt-48">
+                    </div>
+                    <div
+                        class="absolute bottom-0 left-0 size-64 md:size-96 bg-secondary/15 blur-[120px] -ml-32 md:-ml-48 -mb-32 md:-mb-48">
+                    </div>
+                    <div
+                        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-64 bg-accent/10 blur-[100px]">
+                    </div>
+                    <div class="relative z-10">
+                        <div class="text-sm uppercase tracking-widest text-primary font-bold mb-6">Start Your Journey
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mb-6 md:mb-8">Ready to ace
+                            your next interview?</h2>
+                        <p
+                            class="text-slate-400 text-lg md:text-xl mb-8 md:mb-12 max-w-3xl mx-auto font-light leading-relaxed">
+                            Join over 15,000 candidates who leveraged VectorHire to secure positions at top Fortune 500
+                            companies.
+                        </p>
+                        <div class="flex flex-col sm:flex-row justify-center gap-4 md:gap-6">
+                            <button onclick="showRegisterModal()"
+                                class="btn-primary text-white px-8 md:px-10 py-4 md:py-5 rounded-2xl text-lg md:text-xl font-bold shadow-2xl shadow-primary/40 transition-all active:scale-95">
+                                Get Started Now
+                            </button>
+                            <button
+                                class="glass-card hover:border-primary/30 text-white px-8 md:px-10 py-4 md:py-5 rounded-2xl text-lg md:text-xl font-bold transition-all active:scale-95">
+                                View Pricing Plans
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="px-4 md:px-6 py-12 md:py-20 border-t border-white/5 bg-surface/50">
+            <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-16">
+                <div class="col-span-2 md:col-span-1 flex flex-col gap-6">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-gradient-to-br from-primary/30 to-accent/20 p-2 rounded-lg">
+                            <span class="material-symbols-outlined text-primary text-2xl">account_tree</span>
+                        </div>
+                        <span class="text-2xl font-bold tracking-tight text-white">VectorHire</span>
+                    </div>
+                    <p class="text-slate-500 text-base leading-relaxed">
+                        Precision-engineered AI coaching for the modern professional. Built by career architects,
+                        powered by advanced LLMs.
+                    </p>
+                </div>
+                <div class="flex flex-col gap-4 md:gap-6">
+                    <h4 class="font-bold text-white uppercase text-xs tracking-widest">Product</h4>
+                    <div class="flex flex-col gap-3">
+                        <a class="text-slate-500 hover:text-primary text-sm transition-colors" href="#">Features</a>
+                        <a class="text-slate-500 hover:text-primary text-sm transition-colors" href="#">Integrations</a>
+                        <a class="text-slate-500 hover:text-primary text-sm transition-colors" href="#">Enterprise</a>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-4 md:gap-6">
+                    <h4 class="font-bold text-white uppercase text-xs tracking-widest">Company</h4>
+                    <div class="flex flex-col gap-3">
+                        <a class="text-slate-500 hover:text-primary text-sm transition-colors" href="#">About Us</a>
+                        <a class="text-slate-500 hover:text-primary text-sm transition-colors" href="#">Careers</a>
+                        <a class="text-slate-500 hover:text-primary text-sm transition-colors" href="#">Privacy
+                            Policy</a>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-4 md:gap-6 col-span-2 md:col-span-1">
+                    <h4 class="font-bold text-white uppercase text-xs tracking-widest">Connect</h4>
+                    <div class="flex gap-3 md:gap-4">
+                        <a class="size-10 md:size-12 rounded-xl glass-card flex items-center justify-center hover:border-primary/30 text-slate-400 hover:text-primary transition-all"
+                            href="#">
+                            <span class="material-symbols-outlined">share</span>
+                        </a>
+                        <a class="size-10 md:size-12 rounded-xl glass-card flex items-center justify-center hover:border-primary/30 text-slate-400 hover:text-primary transition-all"
+                            href="#">
+                            <span class="material-symbols-outlined">mail</span>
+                        </a>
+                        <a class="size-10 md:size-12 rounded-xl glass-card flex items-center justify-center hover:border-primary/30 text-slate-400 hover:text-primary transition-all"
+                            href="#">
+                            <span class="material-symbols-outlined">campaign</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="max-w-7xl mx-auto mt-12 md:mt-20 pt-8 md:pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 md:gap-6">
+                <p class="text-slate-600 text-sm">© 2024 VectorHire AI. All rights reserved.</p>
+                <div class="flex items-center gap-8">
+                    <span class="text-slate-600 text-xs flex items-center gap-2">
+                        <span class="size-2 rounded-full bg-emerald-500 animate-pulse"></span> All Systems Operational
+                    </span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal-backdrop hidden" onclick="if(event.target === this) hideModals()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Welcome Back</h2>
+                    <p class="text-slate-400 text-sm mt-1">Sign in to continue your journey</p>
+                </div>
+                <button onclick="hideModals()"
+                    class="text-slate-400 hover:text-white transition-colors p-2 rounded-lg hover:bg-white/5">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <form id="loginForm" onsubmit="handleLogin(event)" class="flex flex-col gap-5">
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">Email Address</label>
+                    <input type="email" id="loginEmail" class="input-field" placeholder="you@example.com" required
+                        autocomplete="email" />
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">Password</label>
+                    <input type="password" id="loginPassword" class="input-field" placeholder="••••••••" required
+                        autocomplete="current-password" />
+                </div>
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox"
+                            class="rounded bg-white/5 border-white/10 text-primary focus:ring-primary/50" />
+                        <span class="text-sm text-slate-400">Remember me</span>
+                    </label>
+                    <a href="#" class="text-sm text-primary hover:text-primary-light transition-colors">Forgot
+                        password?</a>
+                </div>
+                <button type="submit"
+                    class="btn-primary text-white py-4 rounded-xl font-bold text-lg mt-2 transition-all active:scale-95">
+                    Sign In
+                </button>
+                <div id="loginError" class="hidden text-red-400 text-sm text-center bg-red-400/10 py-3 rounded-lg">
+                </div>
+            </form>
+            <div class="mt-6 text-center">
+                <span class="text-slate-400 text-sm">Don't have an account? </span>
+                <button onclick="showRegisterModal()"
+                    class="text-primary hover:text-primary-light font-medium text-sm transition-colors">Sign up</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal-backdrop hidden" onclick="if(event.target === this) hideModals()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Create Account</h2>
+                    <p class="text-slate-400 text-sm mt-1">Start your interview preparation journey</p>
+                </div>
+                <button onclick="hideModals()"
+                    class="text-slate-400 hover:text-white transition-colors p-2 rounded-lg hover:bg-white/5">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <form id="registerForm" onsubmit="handleRegister(event)" class="flex flex-col gap-5">
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">Full Name</label>
+                    <input type="text" id="registerName" class="input-field" placeholder="John Doe" required
+                        autocomplete="name" />
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">Email Address</label>
+                    <input type="email" id="registerEmail" class="input-field" placeholder="you@example.com" required
+                        autocomplete="email" />
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">Password</label>
+                    <input type="password" id="registerPassword" class="input-field" placeholder="••••••••" required
+                        minlength="8" autocomplete="new-password" />
+                    <p class="text-xs text-slate-500 mt-2">Must be at least 8 characters</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">Confirm Password</label>
+                    <input type="password" id="registerConfirmPassword" class="input-field" placeholder="••••••••"
+                        required autocomplete="new-password" />
+                </div>
+                <button type="submit"
+                    class="btn-primary text-white py-4 rounded-xl font-bold text-lg mt-2 transition-all active:scale-95">
+                    Create Account
+                </button>
+                <div id="registerError" class="hidden text-red-400 text-sm text-center bg-red-400/10 py-3 rounded-lg">
+                </div>
+            </form>
+            <div class="mt-6 text-center">
+                <span class="text-slate-400 text-sm">Already have an account? </span>
+                <button onclick="showLoginModal()"
+                    class="text-primary hover:text-primary-light font-medium text-sm transition-colors">Sign in</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for JWT Auth and Animations -->
+    <script>
+        // ==========================================
+        // JWT Authentication Utilities
+        // ==========================================
+        class JWTAuth {
+            constructor() {
+                this.tokenKey = 'vectorhire_jwt';
+                this.userKey = 'vectorhire_user';
+            }
+
+            // Generate a simulated JWT token (for demo purposes)
+            // In production, this would come from your backend
+            generateToken(payload) {
+                const header = btoa(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
+                const now = Math.floor(Date.now() / 1000);
+                const tokenPayload = {
+                    ...payload,
+                    iat: now,
+                    exp: now + (24 * 60 * 60) // 24 hours expiry
+                };
+                const encodedPayload = btoa(JSON.stringify(tokenPayload));
+                const signature = btoa('simulated_signature_' + Date.now());
+                return `${header}.${encodedPayload}.${signature}`;
+            }
+
+            // Store token in localStorage
+            setToken(token) {
+                localStorage.setItem(this.tokenKey, token);
+            }
+
+            // Get token from localStorage
+            getToken() {
+                return localStorage.getItem(this.tokenKey);
+            }
+
+            // Remove token
+            removeToken() {
+                localStorage.removeItem(this.tokenKey);
+                localStorage.removeItem(this.userKey);
+            }
+
+            // Store user data
+            setUser(user) {
+                localStorage.setItem(this.userKey, JSON.stringify(user));
+            }
+
+            // Get user data
+            getUser() {
+                const user = localStorage.getItem(this.userKey);
+                return user ? JSON.parse(user) : null;
+            }
+
+            // Decode token payload
+            decodeToken(token) {
+                try {
+                    const parts = token.split('.');
+                    if (parts.length !== 3) return null;
+                    return JSON.parse(atob(parts[1]));
+                } catch {
+                    return null;
+                }
+            }
+
+            // Check if token is valid
+            isTokenValid() {
+                const token = this.getToken();
+                if (!token) return false;
+
+                const payload = this.decodeToken(token);
+                if (!payload) return false;
+
+                const now = Math.floor(Date.now() / 1000);
+                return payload.exp > now;
+            }
+
+            // Login user
+            login(email, password) {
+                // Simulate backend validation
+                // In production, this would be an API call
+                return new Promise((resolve, reject) => {
+                    setTimeout(() => {
+                        if (email && password.length >= 8) {
+                            const user = {
+                                id: 'user_' + Math.random().toString(36).substr(2, 9),
+                                email: email,
+                                name: email.split('@')[0],
+                            };
+                            const token = this.generateToken({ sub: user.id, email: user.email });
+                            this.setToken(token);
+                            this.setUser(user);
+                            resolve({ token, user });
+                        } else {
+                            reject(new Error('Invalid credentials'));
+                        }
+                    }, 800);
+                });
+            }
+
+            // Register user
+            register(name, email, password) {
+                return new Promise((resolve, reject) => {
+                    setTimeout(() => {
+                        if (name && email && password.length >= 8) {
+                            const user = {
+                                id: 'user_' + Math.random().toString(36).substr(2, 9),
+                                email: email,
+                                name: name,
+                            };
+                            const token = this.generateToken({ sub: user.id, email: user.email });
+                            this.setToken(token);
+                            this.setUser(user);
+                            resolve({ token, user });
+                        } else {
+                            reject(new Error('Please fill all fields correctly'));
+                        }
+                    }, 800);
+                });
+            }
+
+            // Logout
+            logout() {
+                this.removeToken();
+            }
+        }
+
+        // Initialize auth
+        const auth = new JWTAuth();
+
+        // ==========================================
+        // UI State Management
+        // ==========================================
+        function updateUIForAuth() {
+            const authButtons = document.getElementById('authButtons');
+            const userMenu = document.getElementById('userMenu');
+            const userName = document.getElementById('userName');
+            const userInitial = document.getElementById('userInitial');
+
+            if (auth.isTokenValid()) {
+                const user = auth.getUser();
+                authButtons.classList.add('hidden');
+                userMenu.classList.remove('hidden');
+                userMenu.classList.add('flex');
+                if (user) {
+                    userName.textContent = user.name;
+                    userInitial.textContent = user.name.charAt(0).toUpperCase();
+                }
+            } else {
+                authButtons.classList.remove('hidden');
+                userMenu.classList.add('hidden');
+                userMenu.classList.remove('flex');
+            }
+        }
+
+        // Modal functions
+        function showLoginModal() {
+            hideModals();
+            document.getElementById('loginModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function showRegisterModal() {
+            hideModals();
+            document.getElementById('registerModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideModals() {
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('registerModal').classList.add('hidden');
+            document.getElementById('loginError').classList.add('hidden');
+            document.getElementById('registerError').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Form handlers
+        async function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const errorEl = document.getElementById('loginError');
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="animate-pulse">Signing in...</span>';
+
+            try {
+                await auth.login(email, password);
+                hideModals();
+                updateUIForAuth();
+                showSuccessToast('Welcome back! You are now signed in.');
+            } catch (error) {
+                errorEl.textContent = error.message;
+                errorEl.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Sign In';
+            }
+        }
+
+        async function handleRegister(event) {
+            event.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            const errorEl = document.getElementById('registerError');
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+
+            if (password !== confirmPassword) {
+                errorEl.textContent = 'Passwords do not match';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="animate-pulse">Creating account...</span>';
+
+            try {
+                await auth.register(name, email, password);
+                hideModals();
+                updateUIForAuth();
+                showSuccessToast('Account created successfully! Welcome to VectorHire.');
+            } catch (error) {
+                errorEl.textContent = error.message;
+                errorEl.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Create Account';
+            }
+        }
+
+        function handleLogout() {
+            auth.logout();
+            updateUIForAuth();
+            showSuccessToast('You have been signed out.');
+        }
+
+        // Toast notification
+        function showSuccessToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-6 right-6 bg-emerald-500 text-white px-6 py-4 rounded-xl shadow-2xl z-50 animate-slide-up flex items-center gap-3';
+            toast.innerHTML = `
+                <span class="material-symbols-outlined">check_circle</span>
+                <span>${message}</span>
+            `;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(20px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ==========================================
+        // Particle Animation
+        // ==========================================
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const particleCount = 50;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5;
+                this.opacity = Math.random() * 0.5 + 0.1;
+                this.color = Math.random() > 0.5 ? '185, 66, 245' : '6, 182, 212';
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+                    this.reset();
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${this.color}, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function drawConnections() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 150) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(185, 66, 245, ${0.1 * (1 - distance / 150)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+
+            drawConnections();
+            requestAnimationFrame(animateParticles);
+        }
+
+        // Initialize on load
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            initParticles();
+            animateParticles();
+            updateUIForAuth();
+        });
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                hideModals();
+            }
+        });
+    </script>
+</body>
+
+</html>
